@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="it">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="/favicon.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+		
+		<!-- Configurazione PWA -->
+		<link rel="manifest" href="/manifest.json" />
+		<meta name="theme-color" content="#E2B714" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="apple-mobile-web-app-title" content="Kart Monitor" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+		<!-- Font Racing -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+		
+		%sveltekit.head%
+	</head>
+	<body class="bg-zinc-950 text-white antialiased" data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

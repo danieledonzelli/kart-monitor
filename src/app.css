@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --font-racing: "Racing Sans One", sans-serif;
+  --color-racing: #E2B714;
+  --color-zinc-950: #09090b; 
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-950 text-white antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+
+  /* Rende l'icona del calendario grigia (zinc-500) invece che nera */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.5) brightness(1.2);
+    cursor: pointer;
+  }
+}
