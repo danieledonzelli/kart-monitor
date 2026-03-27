@@ -102,47 +102,41 @@
 <main class="max-w-md mx-auto min-h-screen pb-32 px-4">
   <!-- HEADER FISSO (Contenitore di base) -->
   <div class="sticky top-0 z-50 -mx-4 h-16 pointer-events-none">
+    
     <!-- SFONDO BARRA (Appare gradualmente) -->
-    <div
+    <div 
       class="absolute inset-0 bg-zinc-950 border-zinc-800 transition-opacity duration-200"
-      style="opacity: {factor > 0.8 ? 1 : 0}; border-bottom-width: {factor > 0.8
-        ? '1px'
-        : '0px'};"
+      style="opacity: {factor > 0.8 ? 1 : 0}; border-bottom-width: {factor > 0.8 ? '1px' : '0px'};"
     ></div>
 
     <!-- AREA IMMAGINE -->
-    <div
+    <div 
       class="absolute top-0 left-0 w-full overflow-hidden pointer-events-none"
-      style="height: {EXPANDED_HEIGHT}px; transform: translateY({-scrollY *
-        0.6}px); opacity: {1 - factor};"
+      style="height: {EXPANDED_HEIGHT}px; transform: translateY({-scrollY * 0.6}px); opacity: {1 - factor};"
     >
-      <img
-        src="/monitor_kart_banner.png"
-        alt="Kart Monitor"
-        class="w-full h-full object-cover"
+      <img 
+        src="/monitor_kart_banner.png" 
+        alt="Kart Monitor" 
+        class="w-full h-full object-cover" 
       />
-      <div
-        class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"
-      ></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
     </div>
 
-    <!-- TITOLO (PIÙ GRANDE E IMPONENTE) -->
-    <div
+    <!-- TITOLO (OTTIMIZZATO PER MOBILE) -->
+    <div 
       class="absolute w-full px-5 flex items-center transition-all duration-150"
       style="
         height: {COLLAPSED_HEIGHT}px;
         top: 0;
         justify-content: {factor > 0.8 ? 'center' : 'flex-start'};
-        transform: translateY({factor > 0.8
-        ? 0
-        : (EXPANDED_HEIGHT - COLLAPSED_HEIGHT - 10) * (1 - factor)}px);
+        transform: translateY({factor > 0.8 ? 0 : (EXPANDED_HEIGHT - COLLAPSED_HEIGHT - 25) * (1 - factor)}px);
       "
     >
-      <h1
-        class="font-racing text-racing uppercase italic tracking-tighter will-change-transform leading-[0.8]"
+      <h1 
+        class="font-racing text-racing uppercase italic tracking-tighter will-change-transform leading-none whitespace-nowrap"
         style="
-          font-size: 3.5rem; 
-          transform: scale({1 - factor * 0.2}); 
+          font-size: clamp(2.2rem, 10vw, 3.5rem); 
+          transform: scale({1 - (factor * 0.25)}); 
           transform-origin: {factor > 0.8 ? 'center' : 'left'} center;
           filter: drop-shadow(0 4px 6px rgba(0,0,0,{1 - factor}));
         "
@@ -152,8 +146,8 @@
     </div>
 
     <!-- TASTO LOGOUT -->
-    <button
-      onclick={() => supabase.auth.signOut().then(() => goto("/login"))}
+    <button 
+      onclick={() => supabase.auth.signOut().then(() => goto('/login'))} 
       class="absolute top-3 right-4 p-2 bg-black/40 backdrop-blur-md rounded-full text-white border border-white/10 z-50 pointer-events-auto active:scale-90 transition-transform"
     >
       <LogOut size={18} />
