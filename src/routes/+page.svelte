@@ -122,7 +122,7 @@
       <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
     </div>
 
-    <!-- TITOLO (OTTIMIZZATO PER MOBILE) -->
+   <!-- TITOLO (CORRETTO PER IL TAGLIO DELLA R) -->
     <div 
       class="absolute w-full px-5 flex items-center transition-all duration-150"
       style="
@@ -133,7 +133,7 @@
       "
     >
       <h1 
-        class="font-racing text-racing uppercase italic tracking-tighter will-change-transform leading-none whitespace-nowrap"
+        class="font-racing text-racing uppercase italic tracking-tighter will-change-transform leading-none whitespace-nowrap pr-4" 
         style="
           font-size: clamp(2.2rem, 10vw, 3.5rem); 
           transform: scale({1 - (factor * 0.25)}); 
